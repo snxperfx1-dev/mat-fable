@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  :root{ --electric:#00C2FF; --navy:#050A14; --gold:#E8B54D; --crimson:#FF2E7A; --emerald:#00FFB0;
+    --purple:#A855F7; --text:#E8EEF5; --muted:#7A8AA8; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy);font-family:'Inter',sans-serif;}
+  #stage{position:relative;width:1080px;height:1920px;background:var(--navy);}
+  .tint{position:absolute;inset:0;transition:background 1.2s ease;}
+  .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:70px;opacity:0;transition:opacity 0.9s ease;}
+  .scene.active{opacity:1;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:4px;color:var(--gold);
+    margin-bottom:24px;text-transform:uppercase;}
+  .headline{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:56px;line-height:1.25;
+    color:var(--text);max-width:940px;white-space:pre-line;}
+  .sub{font-size:26px;color:var(--muted);margin-top:26px;max-width:850px;line-height:1.5;white-space:pre-line;}
+  .accent-gold{color:var(--gold);} .accent-electric{color:var(--electric);}
+  .accent-crimson{color:var(--crimson);} .accent-emerald{color:var(--emerald);} .accent-purple{color:var(--purple);}
+  .brand-bar{position:absolute;bottom:60px;left:0;right:0;text-align:center;
+    font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--electric);letter-spacing:3px;opacity:0.85;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="tint" id="tint"></div>
+  <div id="scenes"></div>
+  <div class="brand-bar" id="brandBar"></div>
+</div>
+
+<script>
+  // SCRIPT and BRAND are injected by generate.js via page.evaluate before this runs
+  window.__SCRIPT__ = window.__SCRIPT__ || null;
+
+  function renderScript(script) {
+    document.getElementById('brandBar').textContent = script.brandBar || 'MATRIX TRADING : FABLE';
+    const root = document.getElementById('scenes');
+    root.innerHTML = '';
+    let cursor = 0;
+    const scenesWithTiming = script.scenes.map(s => {
+      const start = cursor;
+      cursor += s.dur;
+      return { ...s, start };
+    });
+
+    scenesWithTiming.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.className = 'scene';
+      div.id = 's' + i;
+      div.dataset.start = s.start;
+      div.dataset.end = s.start + s.dur;
+      div.dataset.tint = s.tint || '#00C2FF';
+      div.innerHTML = `
+        ${s.eyebrow ? `<div class="eyebrow">${s.eyebrow}</div>` : ''}
+        ${s.headline ? `<h1 class="headline">${s.headline}</h1>` : ''}
+        ${s.sub ? `<p class="sub">${s.sub}</p>` : ''}
+      `;
+      root.appendChild(div);
+    });
+
+    const TOTAL = cursor;
+    const tintEl = document.getElementById('tint');
+    const startTime = Date.now();
+    window.__totalDuration = TOTAL;
+
+    function tick(){
+      const t = (Date.now() - startTime) / 1000;
+      document.querySelectorAll('.scene').forEach(el => {
+        const st = +el.dataset.start, en = +el.dataset.end;
+        el.classList.toggle('active', t >= st && t < en);
+      });
+      const active = scenesWithTiming.find(s => t >= s.start && t < s.start + s.dur);
+      if (active) tintEl.style.background = `radial-gradient(ellipse at 50% 35%, ${active.tint || '#00C2FF'}22, transparent 70%)`;
+      if (t < TOTAL + 1) requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  window.__renderScript = renderScript;
+</script>
+</body>
+</html>

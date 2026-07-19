@@ -1,0 +1,13 @@
+{
+  "name": "fable-video-generator",
+  "version": "1.0.0",
+  "description": "Batch-generates Matrix Trading: Fable videos (scenes + real narration + music) from simple JSON scripts. Run on your own machine, not a sandbox.",
+  "main": "generate.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node generate.js"
+  },
+  "dependencies": {
+    "playwright": "^1.47.0"
+  }
+}

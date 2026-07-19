@@ -1,0 +1,28 @@
+{
+  "title": "Week 01 \u2014 Weekly Cartography",
+  "brandBar": "MATRIX TRADING : FABLE \u2014 WEEKLY CARTOGRAPHY",
+  "scenes": [
+    { "eyebrow": "Weekly Cartography", "headline": "Week of July 20\n\u2014 the compass.", "dur": 6, "tint": "#E8B54D",
+      "narration": "Weekly Cartography. Week of July 20 \u2014 the compass." },
+    { "eyebrow": "Gold \u2014 XAU/USD", "headline": "$4,017.\n<span class=\"accent-crimson\">\u221228%</span> from the January high.", "sub": "All-time high was $5,602 on January 29th. Consolidating $3,952\u2013$4,060.", "dur": 11, "tint": "#E8B54D",
+      "narration": "Gold, last at four thousand and seventeen dollars \u2014 down about twenty-eight percent from January's all-time high of fifty-six oh two. Right now it's consolidating in a band between roughly three thousand nine hundred fifty, and four thousand sixty." },
+    { "eyebrow": "The New Variable", "headline": "A new Fed Chair\nchanged the tone.", "sub": "Kevin Warsh's FOMC minutes read more hawkish than expected \u2014 markets are pulling back rate-cut bets.", "dur": 11, "tint": "#FF2E7A",
+      "narration": "The variable that moved this week: new Fed Chair Kevin Warsh's FOMC minutes came in more hawkish than expected. Markets are pulling back their rate-cut expectations, and that's strengthened the dollar against gold directly." },
+    { "eyebrow": "The Key Level", "headline": "Resistance sits\nat 4,008\u20134,015.", "sub": "That's the ceiling buyers haven't cleared. A clean break and retest above it opens room higher.", "dur": 10, "tint": "#00C2FF",
+      "narration": "The level to watch is the four thousand eight to four thousand fifteen zone \u2014 the ceiling buyers haven't cleared yet. A clean break and retest above it is what opens real room to the upside." },
+    { "eyebrow": "The Floor", "headline": "Buyers have defended\n3,995 repeatedly.", "sub": "A dip into this zone that holds is the pullback structure favors \u2014 a clean loss of it changes the read.", "dur": 10, "tint": "#00FFB0",
+      "narration": "On the other side, buyers have defended the thirty-nine ninety-five area repeatedly. A dip into that zone that holds is the pullback structure actually favors \u2014 a clean loss of it would change the whole read." },
+    { "eyebrow": "This Week's Catalysts", "sub": "JUL 21 \u2014 ADP Employment Change\nJUL 23 \u2014 Initial Jobless Claims\nJUL 24 \u2014 Manufacturing & Services PMI\nJUL 29 \u2014 Federal Reserve Rate Decision", "dur": 12, "tint": "#E8B54D",
+      "narration": "This week's real catalysts: ADP employment change on the 21st, initial jobless claims on the 23rd, manufacturing and services PMI on the 24th, and the Fed rate decision on the 29th \u2014 just outside this week, but already shaping positioning." },
+    { "eyebrow": "The Backdrop", "headline": "Middle East tension\nisn't the driver here.", "sub": "Oil is up on Iran-related risk \u2014 but gold hasn't caught the usual safe-haven bid. That's the tell.", "dur": 11, "tint": "#FF2E7A",
+      "narration": "Middle East tension isn't the actual driver right now. Oil is up on Iran-related risk, but gold hasn't caught the usual safe-haven bid that would normally come with it \u2014 that divergence is itself the tell." },
+    { "headline": "Consolidation\nrarely holds\nthrough four catalysts.", "sub": "This range is a coiled spring, not a floor.", "dur": 9, "tint": "#FF2E7A",
+      "narration": "Consolidation rarely holds through four real catalysts in one week. Treat this range as a coiled spring, not a floor \u2014 the move, when it comes, is likely to be fast." },
+    { "eyebrow": "The Read", "headline": "Watch the <span class=\"accent-electric\">dollar</span>,\nnot the headlines.", "sub": "Rate expectations have been the actual driver lately \u2014 not geopolitical risk. That's the structural tell this week.", "dur": 11, "tint": "#00C2FF",
+      "narration": "Watch the dollar, not the headlines. Rate expectations have been the real driver on gold lately, not geopolitical risk \u2014 that's the structural tell to hold onto through whatever noise this week brings." },
+    { "headline": "Matrix Trading:\n<span class=\"accent-gold\">Fable</span>", "sub": "Weekly Cartography \u2014 every Sunday.", "dur": 6, "tint": "#E8B54D",
+      "narration": "Matrix Trading: Fable. Weekly Cartography \u2014 every Sunday." },
+    { "sub": "Structural read, not a trade signal. Not financial advice. Trading involves risk of loss.", "dur": 6, "tint": "#050A14",
+      "narration": "Structural read, not a trade signal. Not financial advice. Trading involves risk of loss." }
+  ]
+}

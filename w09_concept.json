@@ -1,0 +1,38 @@
+{
+  "title": "Week 09 \u2014 The 3-Shift Model",
+  "brandBar": "MATRIX TRADING : FABLE \u2014 THE ACADEMY",
+  "scenes": [
+    {
+      "eyebrow": "The Academy",
+      "headline": "The 3-Shift Model",
+      "dur": 5,
+      "narration": "Today: The 3-Shift Model.",
+      "tint": "#00C2FF"
+    },
+    {
+      "sub": "[DRAFT \u2014 expand] Why The 3-Shift Model matters and what breaks without it.",
+      "dur": 7,
+      "narration": "Here's why The 3-Shift Model matters, and what tends to break without it.",
+      "tint": "#00C2FF"
+    },
+    {
+      "sub": "[DRAFT \u2014 expand] The core rule of The 3-Shift Model, with a real chart example.",
+      "dur": 8,
+      "narration": "The core rule of The 3-Shift Model, worked through on a real chart.",
+      "tint": "#00C2FF"
+    },
+    {
+      "sub": "[DRAFT \u2014 expand] The most common mistake traders make with The 3-Shift Model.",
+      "dur": 7,
+      "narration": "The most common mistake traders make here.",
+      "tint": "#00C2FF"
+    },
+    {
+      "headline": "Matrix Trading:\n<span class=\"accent-gold\">Fable</span>",
+      "sub": "The Academy \u2014 full curriculum on the channel.",
+      "dur": 5,
+      "narration": "Matrix Trading: Fable. Full curriculum on the channel.",
+      "tint": "#00C2FF"
+    }
+  ]
+}

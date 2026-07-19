@@ -1,0 +1,32 @@
+{
+  "title": "Week 01 \u2014 The Trader's Dichotomy",
+  "brandBar": "MATRIX TRADING : FABLE \u2014 NOVA PERFORMANCE",
+  "scenes": [
+    { "eyebrow": "Episode 001 \u2014 Nova", "headline": "Two traders live\ninside <span class=\"accent-gold\">you.</span>", "dur": 6, "tint": "#FF2E7A",
+      "narration": "Two traders live inside you. One waits. The other can't stand to wait." },
+    { "headline": "The Patient.\nThe Impulsive.", "sub": "One reads the setup. The other reacts to the feeling.", "dur": 9, "tint": "#FF2E7A",
+      "narration": "Call them the Patient and the Impulsive. One reads the actual setup in front of them. The other reacts to a feeling \u2014 boredom, fear, revenge \u2014 and calls it a decision." },
+    { "eyebrow": "The Impulsive", "headline": "Doesn't show up\nat the chart.", "sub": "He shows up in the four minutes after a loss \u2014 when the account still stings.", "dur": 11, "tint": "#E8B54D",
+      "narration": "The Impulsive trader doesn't show up at the chart in any meaningful sense. He shows up in the four minutes after a loss, when the account still stings and the urge to make it back right now is loudest." },
+    { "headline": "Dopamine, not data,\nwrites that trade.", "sub": "The brain treats 'get the loss back' as an emergency, not a decision.", "dur": 9, "tint": "#E8B54D",
+      "narration": "Dopamine, not data, writes that trade. The brain treats 'get the loss back' as an emergency worth overriding your own rules for \u2014 not as a decision that deserves the same scrutiny as any other." },
+    { "eyebrow": "The Real Cost", "headline": "It's rarely\nthe first loss\nthat breaks the day.", "sub": "It's the trade that follows it \u2014 the one taken to feel okay again, not because the setup was there.", "dur": 11, "tint": "#FF2E7A",
+      "narration": "It's rarely the first loss that actually breaks a trading day. It's the trade that follows it \u2014 the one taken to feel okay again, not because the setup was actually there." },
+    { "eyebrow": "The Patient", "headline": "Isn't calmer\nby nature.", "sub": "He's <span class=\"accent-electric\">systemized.</span> A rule that fires before the impulse does.", "dur": 10, "tint": "#00C2FF",
+      "narration": "The Patient trader isn't calmer by nature \u2014 he's systemized. A rule that fires before the impulse does, so the decision is already made before the emotion has a chance to argue." },
+    { "headline": "Willpower\nis the wrong tool.", "sub": "It runs out. A system doesn't ask you to be strong in the moment \u2014 it removes the moment.", "dur": 10, "tint": "#00C2FF",
+      "narration": "Willpower is the wrong tool for this, because it runs out exactly when you need it most. A real system doesn't ask you to be strong in the moment \u2014 it removes the moment entirely." },
+    { "eyebrow": "Nova Performance", "headline": "Not discipline\nas a slogan.", "sub": "The actual system: streaks, check-ins, the habit engine \u2014 built to catch the Impulsive before he trades.", "dur": 12, "tint": "#A855F7",
+      "narration": "Nova isn't discipline as a slogan on a wall. It's the actual system \u2014 streaks, check-ins, a habit engine \u2014 built specifically to catch the Impulsive trader before he gets anywhere near the platform." },
+    { "eyebrow": "Why Streaks Work", "headline": "Loss aversion,\npointed at you.", "sub": "Breaking a 12-day streak feels worse than the trade you're tempted to force.", "dur": 10, "tint": "#A855F7",
+      "narration": "Streaks work because they use loss aversion on your side for once. Breaking a twelve-day streak of following your own rules feels worse, in the moment, than the trade you're tempted to force \u2014 and that feeling is exactly what stops you." },
+    { "eyebrow": "The Check-In", "headline": "One question,\nbefore every trade.", "sub": "\"Is this the setup, or is this the feeling?\" Answer it out loud if you have to.", "dur": 10, "tint": "#A855F7",
+      "narration": "The check-in is one question, asked before every single trade: is this the setup, or is this the feeling? Answer it out loud if you have to \u2014 the point is to force the gap between impulse and action back open." },
+    { "headline": "Which one showed up\non your last trade?", "dur": 6, "tint": "#E8B54D",
+      "narration": "Which one showed up on your last trade?" },
+    { "eyebrow": "In Practice", "headline": "Tonight: write down\none impulsive moment.", "sub": "Not to judge it \u2014 to see it. You can't fix what you won't name.", "dur": 9, "tint": "#E8B54D",
+      "narration": "Tonight, write down one impulsive moment from today \u2014 not to judge it, just to see it clearly. You can't fix what you refuse to name." },
+    { "headline": "Matrix Trading:\n<span class=\"accent-gold\">Fable</span>", "sub": "Nova Performance \u2014 full breakdown on the channel.", "dur": 6, "tint": "#A855F7",
+      "narration": "Matrix Trading: Fable. Nova Performance \u2014 full breakdown on the channel." }
+  ]
+}

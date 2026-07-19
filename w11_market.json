@@ -1,0 +1,32 @@
+{
+  "title": "Week 11 \u2014 Quarterly Bias",
+  "brandBar": "MATRIX TRADING : FABLE \u2014 WEEKLY CARTOGRAPHY",
+  "scenes": [
+    {
+      "eyebrow": "Weekly Cartography",
+      "headline": "Quarterly Bias",
+      "dur": 5,
+      "narration": "This week: Quarterly Bias.",
+      "tint": "#E8B54D"
+    },
+    {
+      "sub": "[DRAFT \u2014 replace with real current data before publishing]",
+      "dur": 8,
+      "narration": "Real current levels and catalysts go here \u2014 pull fresh data before recording.",
+      "tint": "#E8B54D"
+    },
+    {
+      "sub": "Structural read, not a trade signal.",
+      "dur": 6,
+      "narration": "This is a structural read, not a trade signal.",
+      "tint": "#E8B54D"
+    },
+    {
+      "headline": "Matrix Trading:\n<span class=\"accent-gold\">Fable</span>",
+      "sub": "Not financial advice. Trading involves risk of loss.",
+      "dur": 5,
+      "narration": "Matrix Trading: Fable. Not financial advice.",
+      "tint": "#E8B54D"
+    }
+  ]
+}
