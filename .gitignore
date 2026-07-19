@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Secrets — never commit API keys
+.env
+
+# Rendered video artifacts and working files
+output/
+
+# Local rendering convenience copies (canonical scripts live in the repo root)
+scenes/
