@@ -174,14 +174,23 @@ async function renderVideo(scriptData, outBaseName) {
 }
 
 function synthesizeAmbientTrack(durationSeconds, outPath) {
-  // Simple, free, offline ambient pad generated directly via ffmpeg's
-  // built-in sine synth — no external service needed.
-  const freqs = [65.41, 98.00, 130.81, 164.81, 196.00];
-  const filterChain = freqs
-    .map((f, i) => `sine=frequency=${f}:duration=${durationSeconds}[a${i}]`)
-    .join(';');
-  const mixInputs = freqs.map((_, i) => `[a${i}]`).join('');
-  const cmd = `ffmpeg -y -filter_complex "${filterChain};${mixInputs}amix=inputs=${freqs.length}:duration=longest,volume=0.15" -t ${durationSeconds} "${outPath}"`;
+  // Free, offline cinematic bed generated with ffmpeg's sine synth — no
+  // external service. A warm A-minor pad with a slow tremolo for movement,
+  // a soft sub-bass pulse (tension "heartbeat"), a faint high shimmer, and
+  // an echo tail for space. Deliberately restrained to fit the brand's
+  // no-hype tone, and it sits cleanly under narration when a voice is mixed.
+  const D = durationSeconds;
+  const pad = [110.00, 164.81, 220.00, 329.63]; // A2, E3, A3, E4
+  const padSrc = pad.map((f, i) => `sine=frequency=${f}:duration=${D}[p${i}]`).join(';');
+  const padMix = pad.map((_, i) => `[p${i}]`).join('');
+  const graph =
+    `${padSrc};` +
+    `${padMix}amix=inputs=${pad.length}:duration=longest[padmix];` +
+    `[padmix]tremolo=f=0.15:d=0.35,lowpass=f=2200[pad];` +
+    `sine=frequency=55:duration=${D},tremolo=f=0.5:d=0.85,volume=0.6[sub];` +
+    `sine=frequency=659.25:duration=${D},tremolo=f=0.1:d=0.6,volume=0.06[shm];` +
+    `[pad][sub][shm]amix=inputs=3:duration=longest,aecho=0.8:0.88:180:0.28,volume=0.22[out]`;
+  const cmd = `ffmpeg -y -filter_complex "${graph}" -map "[out]" -t ${D} "${outPath}"`;
   execSync(cmd, { stdio: 'inherit' });
 }
 
