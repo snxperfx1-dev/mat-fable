@@ -185,12 +185,37 @@ function synthesizeAmbientTrack(durationSeconds, outPath) {
   execSync(cmd, { stdio: 'inherit' });
 }
 
+function probeDuration(file) {
+  const r = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration',
+    '-of', 'default=nw=1:nk=1', file]);
+  return parseFloat(String(r.stdout).trim());
+}
+
+/**
+ * Retimes the recorded browser capture to the exact intended duration.
+ * Playwright's recordVideo can drop the effective frame rate on heavy
+ * (animation-rich) pages, producing a webm whose timestamps sum to less
+ * than real wall-clock time — which would make everything play too fast and
+ * desync narration. We probe the real capture length and rescale its
+ * presentation timestamps so the output lands on exactly targetDur seconds
+ * at a constant 30fps. Correct on any machine: k≈1 when the recorder kept up.
+ */
+function normalizeVideoTiming(webmPath, targetDur, outPath) {
+  const actual = probeDuration(webmPath);
+  const k = (actual && isFinite(actual)) ? (targetDur / actual) : 1;
+  console.log(`   ⏱  Capture ${actual.toFixed(2)}s → retiming to ${targetDur}s (x${k.toFixed(3)})`);
+  execSync(`ffmpeg -y -i "${webmPath}" -filter:v "setpts=${k}*PTS" -an ` +
+    `-r 30 -vsync cfr -c:v libx264 -pix_fmt yuv420p -crf 18 "${outPath}"`, { stdio: 'inherit' });
+  return outPath;
+}
+
 function muxFinal(videoPath, musicPath, narrationPath, outPath) {
+  // videoPath is the already-retimed h264 mp4, so the video stream is copied.
   if (narrationPath) {
-    const cmd = `ffmpeg -y -i "${videoPath}" -i "${musicPath}" -i "${narrationPath}" -filter_complex "[1:a]volume=0.5[music];[2:a]volume=1.2[voice];[music][voice]amix=inputs=2:duration=first[aout]" -map 0:v -map "[aout]" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest "${outPath}"`;
+    const cmd = `ffmpeg -y -i "${videoPath}" -i "${musicPath}" -i "${narrationPath}" -filter_complex "[1:a]volume=0.5[music];[2:a]volume=1.2[voice];[music][voice]amix=inputs=2:duration=first[aout]" -map 0:v -map "[aout]" -c:v copy -c:a aac -b:a 128k -shortest "${outPath}"`;
     execSync(cmd, { stdio: 'inherit' });
   } else {
-    const cmd = `ffmpeg -y -i "${videoPath}" -i "${musicPath}" -c:v libx264 -pix_fmt yuv420p -c:a aac -b:a 128k -shortest "${outPath}"`;
+    const cmd = `ffmpeg -y -i "${videoPath}" -i "${musicPath}" -c:v copy -c:a aac -b:a 128k -shortest "${outPath}"`;
     execSync(cmd, { stdio: 'inherit' });
   }
 }
@@ -206,6 +231,10 @@ async function processScript(filePath) {
   const workDir = path.join(OUTPUT_DIR, `_work_${baseName}`);
   fs.mkdirSync(workDir, { recursive: true });
 
+  const normalizedPath = path.join(workDir, 'normalized.mp4');
+  normalizeVideoTiming(videoPath, totalDur, normalizedPath);
+  console.log(`   ✓ Timing normalized to ${totalDur}s`);
+
   const ambientPath = path.join(workDir, 'ambient.wav');
   synthesizeAmbientTrack(totalDur + 1, ambientPath);
   console.log(`   ✓ Ambient track generated`);
@@ -218,7 +247,7 @@ async function processScript(filePath) {
   }
 
   const finalPath = path.join(OUTPUT_DIR, `${baseName}.mp4`);
-  muxFinal(videoPath, ambientPath, narrationPath, finalPath);
+  muxFinal(normalizedPath, ambientPath, narrationPath, finalPath);
   console.log(`   ✓ Final video: ${finalPath}`);
 
   fs.rmSync(workDir, { recursive: true, force: true });
