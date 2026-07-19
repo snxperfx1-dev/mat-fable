@@ -10,3 +10,8 @@ output/
 
 # Local rendering convenience copies (canonical scripts live in the repo root)
 scenes/
+
+# Template build helpers (fonts embedded directly into template.html)
+build_template.py
+.fonts/
+template.html.bak
